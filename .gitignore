@@ -1,0 +1,31 @@
+# Бинарники
+/hiremarket-cli
+/api
+*.exe
+*.test
+*.out
+cover.out
+
+# Окружение и данные
+.env
+data*.json
+out/
+uploads/
+
+# Система
+.DS_Store
+
+# Справочные материалы (чужой код и исходный документ — не публикуем)
+/docs/*.docx
+
+# Учебные материалы — только локально, в публичный репозиторий не идут
+/course/
+/playground/
+/CLAUDE.md
+/PROGRESS.md
+/НАЧНИ_ЗДЕСЬ.md
+/docs/decomposition.md
+/docs/stories.md
+/docs/roadmap.md
+/docs/stack.md
+/course/README-root-old.md
