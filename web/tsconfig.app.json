@@ -1,0 +1,51 @@
+// Настройки TypeScript для кода сайта (всё в папке src/).
+// TypeScript здесь только ПРОВЕРЯЕТ код (noEmit), а превращает его
+// в обычный JavaScript для браузера сборщик Vite.
+{
+  "compilerOptions": {
+    // служебный файл, чтобы повторная проверка шла быстрее; лежит в node_modules
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    // под какую версию JavaScript пишем: ES2023 понимают все современные браузеры
+    "target": "es2023",
+    // что «есть вокруг»: возможности ES2023 и DOM (document, window, кнопки, страница)
+    "lib": ["ES2023", "DOM"],
+    // формат модулей: import/export, как принято сейчас
+    "module": "esnext",
+    // знать про особенности Vite (например, импорт .css-файлов)
+    "types": ["vite/client"],
+    // разрешить импорт файлов с необычными расширениями (стили, картинки)
+    "allowArbitraryExtensions": true,
+    // не проверять типы внутри чужих библиотек — быстрее, а их ошибки не наши
+    "skipLibCheck": true,
+
+    /* Режим сборщика: файлы ищет и собирает Vite */
+    "moduleResolution": "bundler",
+    // можно писать import './App.tsx' с расширением
+    "allowImportingTsExtensions": true,
+    // import type { … } для типов — так сразу видно, что импорт исчезнет после сборки
+    "verbatimModuleSyntax": true,
+    // каждый файл — отдельный модуль со своими переменными
+    "moduleDetection": "force",
+    // TypeScript ничего не записывает на диск, только проверяет
+    "noEmit": true,
+    // как понимать JSX (разметку в .tsx): новый способ React, без import React
+    "jsx": "react-jsx",
+
+    /* Проверки */
+    /* strict — включает все строгие проверки сразу: нельзя пропустить тип
+       (неявный any), нельзя забыть, что значение может быть null или undefined.
+       Пишем явно, даже если в этой версии TypeScript это уже включено по умолчанию:
+       так видно, что проект строгий, а не надеется на значение по умолчанию. */
+    "strict": true,
+    // ошибка, если объявил переменную и не используешь (как в Go)
+    "noUnusedLocals": true,
+    // ошибка, если параметр функции не используется
+    "noUnusedParameters": true,
+    // запрет конструкций TypeScript, которые нельзя просто «стереть» при сборке
+    "erasableSyntaxOnly": true,
+    // ошибка, если в switch забыли break и код «проваливается» в следующий case
+    "noFallthroughCasesInSwitch": true
+  },
+  // какие файлы проверять: всё в src/
+  "include": ["src"]
+}

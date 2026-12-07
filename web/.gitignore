@@ -1,0 +1,29 @@
+# Что git НЕ должен сохранять. Строка = шаблон имени файла или папки.
+
+# Журналы ошибок npm и других менеджеров пакетов — мусор после сбоев
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Скачанные библиотеки (сотни мегабайт) — восстанавливаются командой npm install
+node_modules
+# Результат сборки npm run build — пересобирается из исходников
+dist
+dist-ssr
+# Локальные настройки и секреты (.env.local и т. п.) — только на твоём компьютере
+*.local
+
+# Служебные файлы редакторов и macOS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

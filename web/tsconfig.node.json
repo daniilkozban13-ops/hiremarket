@@ -1,0 +1,29 @@
+// Настройки TypeScript для файлов, которые работают не в браузере,
+// а в Node.js на твоём компьютере. Пока такой файл один — vite.config.ts.
+// Параметры те же, что в tsconfig.app.json, отличия подписаны.
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "es2023",
+    // отличие: нет DOM — в Node.js нет страницы, кнопок и document
+    "lib": ["ES2023"],
+    // отличие: знать про возможности Node.js (файлы, процессы)
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Режим модулей Node.js */
+    "module": "nodenext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Проверки — такие же строгие, как для сайта */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["vite.config.ts"]
+}

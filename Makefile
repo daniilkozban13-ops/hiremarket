@@ -14,14 +14,21 @@ CMD := ./cmd/hiremarket-cli
 
 # .PHONY — «это названия команд, а не файлов». Без этого, если в папке
 # окажется файл с именем build, make решит, что цель уже готова, и ничего не сделает.
-.PHONY: help run build vet fmt check clean
+.PHONY: help run build vet fmt check clean web-install web-dev web-format web-lint web-build
 
 # Цель по умолчанию: первая в файле. Печатает список команд.
 help:
-	@echo "make run    — собрать и запустить консольную биржу"
-	@echo "make build  — собрать бинарник ./$(BIN)"
-	@echo "make check  — все проверки перед коммитом (fmt + vet)"
-	@echo "make clean  — удалить собранный бинарник"
+	@echo "Бэкенд (Go):"
+	@echo "  make run          — собрать и запустить консольную программу"
+	@echo "  make build        — собрать бинарник ./$(BIN)"
+	@echo "  make check        — все проверки перед коммитом (fmt + vet)"
+	@echo "  make clean        — удалить собранный бинарник"
+	@echo "Фронт (папка web/):"
+	@echo "  make web-install  — скачать библиотеки фронта ровно по package-lock.json"
+	@echo "  make web-dev      — запустить сайт на http://localhost:5173"
+	@echo "  make web-format   — выровнять код фронта (Prettier)"
+	@echo "  make web-lint     — все проверки фронта: формат, линтер, типы"
+	@echo "  make web-build    — собрать готовый сайт в web/dist/"
 
 # @ перед командой — не печатать саму команду, только её вывод.
 # $(CMD) — подставить значение переменной CMD.
@@ -48,3 +55,34 @@ check: fmt vet
 
 clean:
 	rm -f $(BIN)
+
+# ----------------------------------------------------------------------
+# Фронт. Код лежит в web/, команды npm нужно запускать внутри этой папки.
+# Каждая строка команды в make выполняется в отдельной оболочке, поэтому
+# cd web и сама команда пишутся в одной строке через &&
+# («перейди в web, и если получилось — выполни команду»).
+# ----------------------------------------------------------------------
+
+# npm ci — как npm install, но ставит СТРОГО версии из package-lock.json
+# и ничего в нём не меняет. Так делают на сервере сборки (CI) и после git clone.
+web-install:
+	cd web && npm ci
+
+# Сервер разработки. Занимает терминал, пока работает; остановить — Ctrl+C.
+web-dev:
+	cd web && npm run dev
+
+web-format:
+	cd web && npm run format
+
+# Три проверки подряд — аналог make check для Go:
+#   format:check — код выровнен Prettier'ом (как gofmt -l);
+#   lint         — линтер oxlint не нашёл ошибок (как go vet);
+#   tsc -b       — TypeScript проверил типы во всех файлах.
+# Если упадёт первая, следующие не выполнятся.
+web-lint:
+	cd web && npm run format:check && npm run lint && npx tsc -b
+
+# Сборка готового сайта: проверка типов + Vite складывает файлы в web/dist/.
+web-build:
+	cd web && npm run build
